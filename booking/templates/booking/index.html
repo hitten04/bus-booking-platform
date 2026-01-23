@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sleeper Bus Booking</title>
+  <link rel="stylesheet" href="/static/booking/css/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Sleeper Bus Booking</h1>
+  </header>
+
+  <main>
+    <div class="steps">
+      <div class="step" id="stepIndicator1">1. Route Selection</div>
+      <div class="step" id="stepIndicator2">2. Bus & Seat Selection</div>
+      <div class="step" id="stepIndicator3">3. Meals Selection</div>
+      <div class="step" id="stepIndicator4">4. Passenger Details</div>
+    </div>
+
+    <!-- Step 1: From/To Selection -->
+    <section class="selectors" id="step1">
+      <h2>Select Your Route</h2>
+      <div class="route-selection">
+        <div class="field">
+          <label for="fromSelect">From</label>
+          <select id="fromSelect">
+            <option value="" selected disabled>Choose origin city</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="toSelect">To</label>
+          <select id="toSelect" disabled>
+            <option value="" selected disabled>Choose destination city</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="tripSelect">Available Trips</label>
+          <select id="tripSelect" disabled>
+            <option value="" selected disabled>Choose trip</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="nextToSeats" disabled>Next: Select Seats</button>
+      </div>
+    </section>
+
+    <!-- Step 2: Bus Ticket Booking with Multiple Booking -->
+    <section class="seats" id="step2" style="display:none;">
+      <h2>Select Your Seats</h2>
+      <div class="booking-info">
+        <div class="trip-details" id="tripDetails">
+          <p><strong>Route:</strong> <span id="selectedRoute">-</span></p>
+          <p><strong>Bus:</strong> <span id="selectedBus">-</span></p>
+          <p><strong>Departure:</strong> <span id="selectedDeparture">-</span></p>
+          <p><strong>Ticket Price:</strong> <span id="ticketPrice">₹800.00</span> per seat</p>
+        </div>
+        <div class="selection-summary">
+          <p><strong>Selected Seats:</strong> <span id="selectedSeatsCount">0</span></p>
+          <p><strong>Total Amount:</strong> <span id="totalSeatAmount">₹0.00</span></p>
+        </div>
+      </div>
+      
+      <div class="decks">
+        <div class="deck">
+          <h3>Lower Deck</h3>
+          <div id="seatGridLower" class="grid"></div>
+        </div>
+        <div class="deck">
+          <h3>Upper Deck</h3>
+          <div id="seatGridUpper" class="grid"></div>
+        </div>
+      </div>
+      
+      <div id="seatLegend" class="legend">
+        <span class="badge free">Available</span>
+        <span class="badge booked">Booked</span>
+        <span class="badge selected">Selected</span>
+      </div>
+      
+      <div class="actions">
+        <button id="backToTrip">Back: Change Route</button>
+        <button id="nextToMeals" disabled>Next: Select Meals</button>
+      </div>
+    </section>
+
+    <!-- Step 3: Meals Selection -->
+    <section class="booking" id="step3" style="display:none;">
+      <h2>Select Your Meals</h2>
+      <div class="meal-categories">
+        <div class="category-tabs">
+          <button class="tab-btn active" data-category="all">All Items</button>
+          <button class="tab-btn" data-category="beverages">Beverages</button>
+          <button class="tab-btn" data-category="snacks">Snacks & Poha</button>
+          <button class="tab-btn" data-category="dosa">Dosa Varieties</button>
+          <button class="tab-btn" data-category="pizza">Pizza Corner</button>
+          <button class="tab-btn" data-category="main">Main Course</button>
+          <button class="tab-btn" data-category="desserts">Desserts</button>
+        </div>
+        <div class="field">
+          <label>Available Meals for Your Trip</label>
+          <div id="mealList"></div>
+        </div>
+      </div>
+      
+      <div class="summary">
+        <h3>Booking Summary</h3>
+        <p>Selected Seats: <span id="selectedSeatText">-</span></p>
+        <p>Seat Cost: <strong id="seatCostText">₹0.00</strong></p>
+        <p>Meals Cost: <strong id="mealsTotal">₹0.00</strong></p>
+        <p class="grand-total">Grand Total: <strong id="grandTotal">₹0.00</strong></p>
+      </div>
+      
+      <div class="actions">
+        <button id="backToSeats">Back: Change Seats</button>
+        <button id="nextToPassenger">Next: Passenger Details</button>
+      </div>
+    </section>
+
+    <!-- Step 4: Name, Mobile Number, Age -->
+    <section class="passenger-details" id="step4" style="display:none;">
+      <h2>Passenger Information</h2>
+      <div class="passenger-form">
+        <form id="bookingForm">
+          <input type="hidden" name="selectedSeatIds" id="selectedSeatIds" />
+          <input type="hidden" name="selectedMealIds" id="selectedMealIds" />
+          
+          <div class="passenger-fields">
+            <div class="field">
+              <label for="customer_name">Full Name *</label>
+              <input type="text" id="customer_name" name="customer_name" required 
+                     placeholder="Enter passenger's full name" />
+            </div>
+            
+            <div class="field">
+              <label for="customer_phone">Mobile Number *</label>
+              <input type="tel" id="customer_phone" name="customer_phone" required 
+                     placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}" />
+            </div>
+            
+            <div class="field">
+              <label for="customer_age">Age *</label>
+              <input type="number" id="customer_age" name="customer_age" required 
+                     min="1" max="120" placeholder="Enter age" />
+            </div>
+            
+            <div class="field">
+              <label for="customer_gender">Gender *</label>
+              <select id="customer_gender" name="customer_gender" required>
+                <option value="" selected disabled>Select gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="final-summary">
+            <h3>Final Booking Summary</h3>
+            <div class="summary-details">
+              <p><strong>Route:</strong> <span id="finalRoute">-</span></p>
+              <p><strong>Bus:</strong> <span id="finalBus">-</span></p>
+              <p><strong>Departure:</strong> <span id="finalDeparture">-</span></p>
+              <p><strong>Selected Seats:</strong> <span id="finalSeats">-</span></p>
+              <p><strong>Selected Meals:</strong> <span id="finalMeals">None</span></p>
+              <p class="total-amount"><strong>Total Amount:</strong> <span id="finalTotal">₹0.00</span></p>
+            </div>
+          </div>
+          
+          <div class="actions">
+            <button type="button" id="backToMeals">Back: Change Meals</button>
+            <button type="submit" id="bookBtn" disabled>Confirm Booking</button>
+          </div>
+        </form>
+      </div>
+      <p id="message" class="message"></p>
+    </section>
+
+    <!-- Step 5: Booking Confirmation -->
+    <section class="confirmation" id="step5" style="display:none;">
+      <div class="confirmation-content">
+        <div class="success-icon">
+          <div class="checkmark">✓</div>
+        </div>
+        <h2>🎉 Booking Confirmed!</h2>
+        <p class="success-message">Your ticket has been successfully booked. Here are your booking details:</p>
+        
+        <div class="booking-details">
+          <div class="detail-card">
+            <h3>🚌 Trip Information</h3>
+            <div class="detail-row">
+              <span class="label">Route:</span>
+              <span class="value" id="confirmRoute">-</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Bus:</span>
+              <span class="value" id="confirmBus">-</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Departure:</span>
+              <span class="value" id="confirmDeparture">-</span>
+            </div>
+          </div>
+          
+          <div class="detail-card">
+            <h3>🪑 Seat Information</h3>
+            <div class="detail-row">
+              <span class="label">Selected Seats:</span>
+              <span class="value" id="confirmSeats">-</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Total Seats:</span>
+              <span class="value" id="confirmSeatCount">-</span>
+            </div>
+          </div>
+          
+          <div class="detail-card">
+            <h3>👤 Passenger Information</h3>
+            <div class="detail-row">
+              <span class="label">Name:</span>
+              <span class="value" id="confirmName">-</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Phone:</span>
+              <span class="value" id="confirmPhone">-</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Age:</span>
+              <span class="value" id="confirmAge">-</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Gender:</span>
+              <span class="value" id="confirmGender">-</span>
+            </div>
+          </div>
+          
+          <div class="detail-card">
+            <h3>🍽️ Meals & Payment</h3>
+            <div class="detail-row">
+              <span class="label">Selected Meals:</span>
+              <span class="value" id="confirmMeals">None</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Seat Cost:</span>
+              <span class="value" id="confirmSeatCost">₹0.00</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Meals Cost:</span>
+              <span class="value" id="confirmMealCost">₹0.00</span>
+            </div>
+            <div class="detail-row total-row">
+              <span class="label">Total Amount:</span>
+              <span class="value" id="confirmTotalAmount">₹0.00</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="confirmation-actions">
+          <button id="newBooking" class="primary-btn">Book Another Ticket</button>
+          <button id="downloadTicket" class="secondary-btn">Download Ticket</button>
+        </div>
+        
+        <div class="booking-note">
+          <p><strong>Important:</strong> Please arrive at the boarding point 15 minutes before departure time. Carry a valid ID proof for verification.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/booking/js/app.js"></script>
+</body>
+</html>

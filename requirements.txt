@@ -1,0 +1,53 @@
+# Django Sleeper Bus Booking System Dependencies
+
+# Core Django Framework
+Django==6.0.1
+
+# Django REST Framework for API endpoints
+djangorestframework==3.16.1
+
+# ASGI reference implementation
+asgiref==3.11.0
+
+# SQL parsing utilities
+sqlparse==0.5.5
+
+# Timezone data
+tzdata==2025.3
+
+# Additional recommended packages for production
+# Uncomment these for production deployment:
+
+# Database drivers (choose one based on your database)
+# psycopg2-binary==2.9.9  # For PostgreSQL
+# mysqlclient==2.2.4      # For MySQL
+# cx-Oracle==8.3.0        # For Oracle
+
+# Web server
+# gunicorn==21.2.0         # WSGI HTTP Server
+# uvicorn==0.24.0          # ASGI server (for async Django)
+
+# Environment management
+# python-decouple==3.8    # For environment variables
+# django-environ==0.11.2  # Alternative environment management
+
+# Security and CORS
+# django-cors-headers==4.3.1  # For handling CORS
+# django-csp==3.8             # Content Security Policy
+
+# Static files and media handling
+# whitenoise==6.6.0        # Static file serving
+# Pillow==10.1.0           # Image processing
+
+# Caching
+# redis==5.0.1             # Redis client
+# django-redis==5.4.0     # Django Redis cache backend
+
+# Monitoring and logging
+# sentry-sdk==1.38.0       # Error tracking
+# django-extensions==3.2.3 # Development utilities
+
+# Testing
+# pytest==7.4.3           # Testing framework
+# pytest-django==4.7.0    # Django integration for pytest
+# coverage==7.3.2         # Code coverage
